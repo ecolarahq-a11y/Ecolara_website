@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 export default function Footer() {
   return (
@@ -6,7 +7,8 @@ export default function Footer() {
   <div className="wrap">
     <div className="footer-top">
       <div className="footer-brand">
-        <Link href="/" className="logo"><span className="logo-mark"></span>Ecolara</Link>
+        <Link href="/" className="logo">
+        <Image src="/images/ecolara-logo.png" alt="Ecolara" width={40} height={40} priority/>Ecolara</Link>
         <p>Gamifying climate action for young Nigerians, through education, outreach, and technology.</p>
         <div className="footer-socials">
           <Link href="#" aria-label="Instagram">IG</Link>
