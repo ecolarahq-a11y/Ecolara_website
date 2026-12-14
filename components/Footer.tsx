@@ -1,7 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
+import { getSettings } from "@/lib/settings";
 
-export default function Footer() {
+export default async function Footer() {
+  const st = await getSettings();
+  const socials = [
+    ["Instagram", "IG", st.instagram],
+    ["LinkedIn", "IN", st.linkedin],
+    ["X", "X", st.x],
+    ["TikTok", "TT", st.tiktok],
+  ].filter(([, , url]) => url) as [string, string, string][];
+  const tel = "tel:" + st.phone.replace(/[^+\d]/g, "");
   return (
     <footer id="contact">
       <div className="wrap">
@@ -21,20 +30,15 @@ export default function Footer() {
               Gamifying climate action for young Nigerians, through education,
               outreach, and technology.
             </p>
-            <div className="footer-socials">
-              <Link href="#" aria-label="Instagram">
-                IG
-              </Link>
-              <Link href="#" aria-label="LinkedIn">
-                IN
-              </Link>
-              <Link href="#" aria-label="X">
-                X
-              </Link>
-              <Link href="#" aria-label="TikTok">
-                TT
-              </Link>
-            </div>
+            {socials.length > 0 && (
+              <div className="footer-socials">
+                {socials.map(([name, short, url]) => (
+                  <a key={name} href={url} aria-label={name} target="_blank" rel="noopener noreferrer">
+                    {short}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
           <div className="newsletter-box">
             <h4>Get climate stories in your inbox</h4>
@@ -67,7 +71,7 @@ export default function Footer() {
                 <Link href="/about">About Us</Link>
               </li>
               <li>
-                <Link href="/programs">Our Programs</Link>
+                <Link href="/programs">Our Programmes</Link>
               </li>
               <li>
                 <Link href="/get-involved">Get Involved</Link>
@@ -98,39 +102,34 @@ export default function Footer() {
             <h4>Contact Us</h4>
             <ul>
               <li>
-                <Link href="mailto:hello@ecolara.online">
-                  hello@ecolara.online
-                </Link>
+                <a href={"mailto:" + st.email}>{st.email}</a>
               </li>
               <li>
-                <Link href="#">+234 708 240 2238</Link>
+                <a href={tel}>{st.phone}</a>
               </li>
               <li>
-                <Link href="#">Osogbo, Osun State</Link>
+                <span style={{ fontSize: "0.9rem", color: "#b7ccb9" }}>{st.location}</span>
               </li>
             </ul>
           </div>
-          <div>
-            <h4>Follow @EcolaraHQ</h4>
-            <ul>
-              <li>
-                <Link href="#">Instagram</Link>
-              </li>
-              <li>
-                <Link href="#">LinkedIn</Link>
-              </li>
-              <li>
-                <Link href="#">X</Link>
-              </li>
-              <li>
-                <Link href="#">TikTok</Link>
-              </li>
-            </ul>
-          </div>
+          {socials.length > 0 && (
+            <div>
+              <h4>Follow @EcolaraHQ</h4>
+              <ul>
+                {socials.map(([name, , url]) => (
+                  <li key={name}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         <div className="footer-bottom">
           <span>© 2026 Ecolara. All rights reserved.</span>
-          <span>Osogbo, Osun State, Nigeria</span>
+          <span>{st.location}, Nigeria</span>
         </div>
       </div>
     </footer>
