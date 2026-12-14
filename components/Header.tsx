@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 const links = [
+  ['Home', '/'],
   ['About', '/about'],
   ['Programmes', '/programs'],
   ['Impact', '/impact'],
