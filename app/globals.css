@@ -626,9 +626,13 @@ header {
   overflow: hidden;
   border: 1px solid var(--line);
   background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.story-body {
+  flex: 1;
 }
 .story-photo {
-  height: 220px;
   overflow: hidden;
 }
 .story-photo img {
@@ -1297,4 +1301,280 @@ form.contact textarea {
   .lb-next {
     right: 20px;
   }
+}
+
+
+/* ================= Phase 1 additions ================= */
+
+/* scroll reveal (only when the visitor has not asked for reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  .float-card-stat {
+    animation: bob 6s ease-in-out infinite;
+  }
+  .float-tape {
+    animation: bob-tilt 7s ease-in-out infinite;
+  }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes bob-tilt {
+  0%, 100% { transform: rotate(4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-6px); }
+}
+
+/* story photo slideshow (max 4 photos per card) */
+.sc {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  background: var(--green-pale);
+  touch-action: pan-y;
+  user-select: none;
+}
+.sc-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.sc-slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+}
+.sc-empty {
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.sc-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.2s, background 0.15s;
+}
+.sc-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--green-deep);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-prev { left: 10px; }
+.sc-next { right: 10px; }
+.sc:hover .sc-btn,
+.sc:focus-within .sc-btn {
+  opacity: 1;
+}
+.sc-btn:hover {
+  background: #fff;
+}
+@media (hover: none) {
+  .sc-btn { opacity: 1; width: 34px; height: 34px; }
+}
+.sc-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 12px 10px;
+  background: linear-gradient(to top, rgba(15, 30, 20, 0.55), transparent);
+}
+.sc-dots {
+  display: flex;
+  gap: 6px;
+}
+.sc-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: width 0.25s, background 0.25s;
+}
+.sc-dot.on {
+  width: 22px;
+  background: var(--amber);
+}
+.sc-pause {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.sc-pause svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--green-deep);
+}
+.sc :focus-visible {
+  outline-color: var(--amber);
+}
+.story-meta {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  background: var(--amber-pale);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.story-body a:hover {
+  text-decoration: underline;
+}
+
+/* programme cards are now links */
+a.program-card {
+  display: block;
+  height: 100%;
+}
+.program-grid > .reveal {
+  height: 100%;
+}
+
+/* insight cards are now links */
+a.post-card {
+  display: block;
+  height: 100%;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+a.post-card:hover {
+  transform: translateY(-4px);
+}
+.post-thumb {
+  position: relative;
+  overflow: hidden;
+}
+.post-grid > .reveal {
+  height: 100%;
+}
+
+/* labs phone preview */
+.phone-wrap {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.phone {
+  width: 250px;
+  height: 500px;
+  border-radius: 38px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+.phone-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 20px;
+  background: rgba(15, 30, 20, 0.9);
+  border-radius: 0 0 14px 14px;
+  z-index: 2;
+}
+.phone-screen {
+  height: 100%;
+  border-radius: 28px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52px 18px 20px;
+  text-align: center;
+}
+.phone-title {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--green-deep);
+  margin: 10px 0 8px;
+}
+.phone-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--amber-deep);
+  background: var(--amber-pale);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.phone-screen ul {
+  list-style: none;
+  width: 100%;
+  margin-top: 20px;
+  display: grid;
+  gap: 8px;
+}
+.phone-screen li {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--green-deep);
+  text-align: left;
+}
+
+/* the hero background shape sits slightly past the right edge by design: clip it so the page never scrolls sideways */
+.hero {
+  overflow-x: clip;
+}
+
+/* buttons that are real <button>s or links get a consistent hover */
+.btn:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .sc { height: 240px; }
+  .phone { width: 230px; height: 470px; }
+}
+
+/* .labs p (light text, wide margin) would otherwise win over the phone text */
+.labs .phone-title {
+  color: var(--green-deep);
+  margin: 10px 0 8px;
+  max-width: none;
 }

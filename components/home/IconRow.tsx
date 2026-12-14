@@ -1,30 +1,24 @@
-import Link from 'next/link'
+import Reveal from '@/components/Reveal'
+
+const items = [
+  ['01', 'School Outreach', 'Interactive workshops taken directly into classrooms.'],
+  ['02', 'Community Action', 'Cleanups, tree planting, and local campaigns.'],
+  ['03', 'Ecolara Labs', 'A gamified app where learning continues daily.'],
+  ['04', 'Real Impact Data', 'Pre and post assessments on every programme.'],
+]
 
 export default function IconRow() {
   return (
-<section className="icon-row">
-  <div className="wrap icon-grid">
-    <div className="icon-item">
-      <div className="icon-glyph">01</div>
-      <h3>School Outreach</h3>
-      <p>Interactive workshops taken directly into classrooms.</p>
-    </div>
-    <div className="icon-item">
-      <div className="icon-glyph">02</div>
-      <h3>Community Action</h3>
-      <p>Cleanups, tree planting, and local campaigns.</p>
-    </div>
-    <div className="icon-item">
-      <div className="icon-glyph">03</div>
-      <h3>Ecolara Labs</h3>
-      <p>A gamified app where learning continues daily.</p>
-    </div>
-    <div className="icon-item">
-      <div className="icon-glyph">04</div>
-      <h3>Real Impact Data</h3>
-      <p>Pre and post assessments on every programme.</p>
-    </div>
-  </div>
-</section>
+    <section className="icon-row">
+      <div className="wrap icon-grid">
+        {items.map(([n, t, d], k) => (
+          <Reveal key={n} delay={k * 90} className="icon-item">
+            <div className="icon-glyph">{n}</div>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
   )
 }

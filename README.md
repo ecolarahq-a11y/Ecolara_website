@@ -2,6 +2,8 @@
 
 Next.js 14 (App Router) + Sanity panel + Vercel. Runs locally with no CMS keys; pages show empty states until content exists.
 
+> New to Sanity? Read **SANITY_GUIDE.md** first. It explains what the panel controls in plain English.
+
 ## Run
     npm install
     cp .env.example .env.local   (fill in Sanity project id when ready)
@@ -11,7 +13,7 @@ Content panel: http://localhost:3000/studio
 ## Route map (one folder per page, all linked from Header/Footer)
 | Route | File | Content source |
 |---|---|---|
-| / | app/page.tsx | Site settings + latest posts |
+| / | app/page.tsx | Site settings + outreach reports (slideshows) + latest Insights |
 | /about | app/about/page.tsx | Static, blocked on name origin story |
 | /programs, /programs/[slug] | app/programs/ | lib/programs.ts |
 | /impact, /impact/[slug] | app/impact/ | Panel: Outreach report |

@@ -2,11 +2,11 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const links = [
   ['About', '/about'],
-  ['Programs', '/programs'],
+  ['Programmes', '/programs'],
   ['Impact', '/impact'],
   ['Insights', '/insights'],
   ['Labs', '/labs'],
@@ -15,6 +15,13 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [open])
 
   return (
     <header>
@@ -29,7 +36,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav className={'nav-links' + (open ? ' open' : '')}>
+        <nav id="site-nav" aria-label="Main" className={'nav-links' + (open ? ' open' : '')}>
           {links.map(([t, h]) => (
             <Link
               key={h}
@@ -54,10 +61,12 @@ export default function Header() {
 
           <button
             className="menu-toggle"
-            aria-label="Open menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="site-nav"
             onClick={() => setOpen(!open)}
           >
-            Menu
+            {open ? 'Close' : 'Menu'}
           </button>
         </div>
       </div>
